@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcella + Gustavo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d5101f' d='M12 21.5C5 16 1.5 12.3 1.5 8A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 10.5 3c0 4.3-3.5 8-10.5 13.5z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Abril Fatface";src:url(fontes/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--preto:#0a0506;--vermelho:#c90f1e;--vivo:#ff3b46;--claro:#fff3f0;--suave:#d9b9b6;
+  --lado:max(5vw,20px);--titulo:"Abril Fatface","Bodoni MT",Didot,Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--preto);color:var(--claro);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,.num{font-family:var(--titulo);font-weight:400;line-height:1.05}
+h2{font-size:clamp(30px,4.2vw,50px);text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--claro);outline-offset:3px}
+
+/* Abertura */
+.foto-capa{position:relative;height:min(62svh,133vw);overflow:hidden}
+.foto-capa img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.foto-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#0a0506d9 82%,var(--preto) 99%)}
+.texto-capa{position:relative;margin-top:-100px;padding:0 var(--lado) 40px}
+h1{font-size:clamp(44px,13.5vw,60px);display:flex;align-items:center;gap:0 .2em;flex-wrap:wrap;max-width:6.2em}
+h1 svg{width:.68em;flex:none;fill:var(--vivo);animation:bate 1.6s infinite}
+@keyframes bate{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.17)}24%{transform:scale(1)}34%{transform:scale(1.1)}}
+.desde{color:var(--suave);margin-top:8px}
+.tempo{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}
+.tempo .num{font-size:clamp(62px,20vw,92px);line-height:.95}
+.relogio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding-top:16px;border-top:1px solid #57161b}
+.relogio .num{font-size:32px;color:var(--vivo)}
+.tempo span,.relogio span{display:block;color:var(--suave);font-size:15px}
+
+/* Faixa vermelha */
+.faixa{background:var(--vermelho);padding:44px var(--lado)}
+.total .num{font-size:clamp(88px,27vw,210px);line-height:.9;display:block}
+.total p{font-size:20px;margin-top:10px}
+.datas{list-style:none;padding:0;margin-top:34px}
+.datas li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-top:1px solid #ffffff55}
+.datas b{display:block;font-size:19px;line-height:1.25}
+.datas small{font:15px Figtree,system-ui,sans-serif}
+.datas .num{font-size:26px;white-space:nowrap}
+
+/* Fotos */
+.fotos{padding:56px var(--lado);display:grid;gap:56px}
+.grupo h2{margin-bottom:18px}
+.linhas,.linha{display:flex;gap:8px}
+.linhas{flex-direction:column}
+.linha button{flex:calc(var(--r)*10) 1 0;aspect-ratio:var(--r);overflow:hidden;border-radius:4px;background:#240a0d;cursor:zoom-in}
+.linha img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+@media(hover:hover){.linha button:hover img{transform:scale(1.04)}}
+
+/* Final */
+.fim{background:var(--vermelho);display:grid}
+.fim img{width:100%;max-height:82svh;object-fit:cover;object-position:50% 62%}
+.fim div{padding:36px var(--lado) calc(48px + env(safe-area-inset-bottom,0px))}
+.fim h2{font-size:clamp(42px,7vw,92px)}
+.fim p{margin-top:14px;font-size:19px;max-width:32ch}
+
+/* Foto ampliada */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#050203;color:var(--claro);touch-action:pan-y pinch-zoom}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+.controles{display:flex;justify-content:space-between;align-items:center;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.controles button{min-width:48px;min-height:48px;padding:0 14px;border-radius:24px;font-weight:600}
+.controles button:hover{background:#3a0d12}
+#fechar{background:var(--vermelho)}
+
+@media(min-width:800px){
+  .capa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(100svh,900px)}
+  .foto-capa{order:2;height:auto}
+  .foto-capa img{position:absolute;inset:0}
+  .foto-capa::after{background:linear-gradient(90deg,var(--preto),transparent 30%)}
+  .texto-capa{margin:0;padding-block:48px;align-self:center}
+  h1{font-size:clamp(50px,6.3vw,96px)}
+  .tempo{margin-top:44px}.tempo .num{font-size:clamp(84px,10vw,150px)}
+  .relogio .num{font-size:44px}
+  .faixa{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding-block:64px}
+  .datas{margin:0}.total .num{font-size:clamp(120px,17vw,250px)}
+  .fotos{grid-template-columns:1fr 1fr;gap:72px 32px;padding-block:80px;max-width:1440px;margin:auto}
+  .grupo{grid-column:span 2}.grupo.meia{grid-column:span 1;align-self:end}
+  .linhas{flex-direction:row;gap:10px}.linha{flex:calc(var(--s)*10) 1 0;gap:10px}
+  .fim{grid-template-columns:1fr 1.2fr;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="capa">
+    <div class="foto-capa"><img src="fotos/24.jpg" width="1200" height="1600" fetchpriority="high" alt="O casal abraçado atrás do bolo, com balões vermelhos escrito AMO na parede"></div>
+    <div class="texto-capa">
+      <h1 aria-label="Marcella e Gustavo">Marcella <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5C5 16 1.5 12.3 1.5 8A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 10.5 3c0 4.3-3.5 8-10.5 13.5z"/></svg> Gustavo</h1>
+      <p class="desde" id="desde">Namorando desde 19 de novembro de 2023</p>
+      <div class="tempo">
+        <div><b class="num" id="anos">0</b><span id="t-anos">anos</span></div>
+        <div><b class="num" id="meses">0</b><span id="t-meses">meses</span></div>
+        <div><b class="num" id="dias">0</b><span id="t-dias">dias</span></div>
+      </div>
+      <div class="relogio" role="timer" aria-live="off">
+        <div><b class="num" id="horas">00</b><span>horas</span></div>
+        <div><b class="num" id="min">00</b><span>minutos</span></div>
+        <div><b class="num" id="seg">00</b><span>segundos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="total"><b class="num" id="total">0</b><p>dias juntos até hoje</p></div>
+    <ul class="datas" id="datas"></ul>
+  </section>
+
+  <section class="fotos" id="fotos" aria-label="Nossas fotos"></section>
+
+  <section class="fim">
+    <img src="fotos/18.jpg" width="899" height="1599" loading="lazy" alt="Beijo na bochecha, com o rosto cheio de marcas de batom">
+    <div><h2>E a contagem continua.</h2><p id="frase-fim"></p></div>
+  </section>
+</main>
+
+<dialog id="zoom" aria-label="Foto ampliada">
+  <img id="grande" alt="">
+  <div class="controles"><button id="antes">Anterior</button><button id="fechar">Fechar</button><button id="depois">Próxima</button></div>
+</dialog>
+
+<script>
+{
+/* ===== PARA EDITAR =====
+   Data do início: ano, mês, dia, hora, minuto. */
+const INICIO = {ano:2023, mes:11, dia:19, hora:0, minuto:0};
+
+/* Cada grupo: título, "meia" (divide a linha no computador) e linhas com os números das fotos. */
+const GRUPOS = [
+  {titulo:'Debaixo da mesma árvore', linhas:[[10,3],[22,15]]},
+  {titulo:'Amo, em balão e vela', meia:1, linhas:[[23,24]]},
+  {titulo:'Um tapete de flores', meia:1, linhas:[[26,27]]},
+  {titulo:'De gala', linhas:[[11],[13]]},
+  {titulo:'Noite de arraiá', meia:1, linhas:[[9,8]]},
+  {titulo:'No meio das flores', meia:1, linhas:[[21,25]]},
+  {titulo:'Luz de fim de tarde', linhas:[[16],[17,20]]},
+  {titulo:'Skincare a dois', linhas:[[6],[7]]},
+  {titulo:'Sempre cabe mais uma selfie', linhas:[[14,19],[1,29,28]]},
+  {titulo:'Um pouco de tudo', linhas:[[12],[4,2,5]]}
+];
+/* ===== FIM DA PARTE EDITÁVEL ===== */
+
+const PROPORCAO = {1:.562,5:.749,6:1.335,11:1.5,12:1.333,14:.562,16:1.509,17:.665,19:.562,20:1.333,28:.562,29:.562};
+const $ = id => document.getElementById(id);
+const r = n => PROPORCAO[n] || .75;
+const arq = n => String(n).padStart(2,'0') + '.jpg';
+
+/* Fotos */
+$('fotos').innerHTML = GRUPOS.map(g => `<section class="grupo${g.meia?' meia':''}"><h2>${g.titulo}</h2><div class="linhas">${
+  g.linhas.map(l => `<div class="linha" style="--s:${l.reduce((a,n)=>a+r(n),0)}">${
+    l.map(n => `<button data-n="${n}" style="--r:${r(n)}" aria-label="Ampliar foto: ${g.titulo}"><img src="fotos/mini/${arq(n)}" loading="lazy" alt=""></button>`).join('')
+  }</div>`).join('')}</div></section>`).join('');
+
+const ordem = GRUPOS.flatMap(g => g.linhas.flat().map(n => ({n, t:g.titulo})));
+const zoom = $('zoom');
+let atual = 0;
+const mostra = i => {
+  atual = (i + ordem.length) % ordem.length;
+  $('grande').src = 'fotos/' + arq(ordem[atual].n);
+  $('grande').alt = ordem[atual].t;
+};
+$('fotos').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { mostra(ordem.findIndex(o => o.n == b.dataset.n)); zoom.showModal(); document.body.style.overflow = 'hidden'; }
+});
+zoom.addEventListener('close', () => { document.body.style.overflow = ''; $('grande').removeAttribute('src'); });
+$('fechar').onclick = () => zoom.close();
+$('antes').onclick = () => mostra(atual - 1);
+$('depois').onclick = () => mostra(atual + 1);
+zoom.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') mostra(atual - 1);
+  if (e.key === 'ArrowRight') mostra(atual + 1);
+});
+let toque = null;
+zoom.addEventListener('touchstart', e => { toque = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+zoom.addEventListener('touchend', e => {
+  if (!toque || (window.visualViewport && visualViewport.scale > 1.05)) return;
+  const dx = e.changedTouches[0].clientX - toque.clientX, dy = e.changedTouches[0].clientY - toque.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostra(atual + (dx < 0 ? 1 : -1));
+  toque = null;
+});
+
+/* Contagem, sempre pelo calendário (meses de tamanhos diferentes contam certo) */
+const I = INICIO, DIA = 864e5;
+const maisMeses = m => { // se o mês não tem esse dia, usa o último dia do mês
+  const ultimo = new Date(I.ano, I.mes + m, 0).getDate();
+  return new Date(I.ano, I.mes - 1 + m, Math.min(I.dia, ultimo), I.hora, I.minuto);
+};
+const dataUTC = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+const entreDias = (a, b) => Math.round((dataUTC(b) - dataUTC(a)) / DIA);
+const pl = (n, um, varios) => n === 1 ? um : varios;
+const escreve = (id, v) => { v = String(v); if ($(id).textContent !== v) $(id).textContent = v; };
+const extenso = d => d.toLocaleDateString('pt-BR', {day:'numeric', month:'long', year:'numeric'});
+const nomeTempo = m => {
+  const a = Math.floor(m / 12), x = m % 12;
+  return [a && `${a} ${pl(a,'ano','anos')}`, x && `${x} ${pl(x,'mês','meses')}`].filter(Boolean).join(' e ');
+};
+const comeco = maisMeses(0);
+let diaFeito = '';
+
+const pintaDia = (agora, m) => {
+  const total = entreDias(comeco, agora);
+  escreve('total', total.toLocaleString('pt-BR'));
+  const hojeConta = m > 0 && entreDias(maisMeses(m), agora) === 0;
+  escreve('desde', hojeConta ? `Hoje fazemos ${nomeTempo(m)} de namoro!` : `Namorando desde ${extenso(comeco)}`);
+  const ano = Math.floor(m / 12) + 1, marco = (Math.floor(total / 500) + 1) * 500;
+  const marcos = [
+    ...((m + 1) % 12 ? [[nomeTempo(m + 1), maisMeses(m + 1)]] : []),
+    [`${ano} ${pl(ano,'ano','anos')} de namoro`, maisMeses(ano * 12)],
+    [`${marco.toLocaleString('pt-BR')} dias juntos`, new Date(I.ano, I.mes - 1, I.dia + marco)]
+  ].sort((a, b) => a[1] - b[1]);
+  $('datas').innerHTML = marcos.map(([t, d]) => {
+    const f = entreDias(agora, d);
+    return `<li><div><b>${t}</b><small>${extenso(d)}</small></div><span class="num">${f === 0 ? 'é hoje' : `<small>${pl(f,"falta","faltam")}</small> ${f} ${pl(f,"dia","dias")}`}</span></li>`;
+  }).join('');
+  escreve('frase-fim', `Já são ${total.toLocaleString('pt-BR')} dias, e o próximo é amanhã.`);
+};
+
+const passo = () => {
+  const agora = new Date();
+  let m = Math.max(0, (agora.getFullYear() - I.ano) * 12 + agora.getMonth() + 1 - I.mes);
+  if (m && maisMeses(m) > agora) m--;
+  const base = maisMeses(m);
+  // dias inteiros desde o último mês completo; o resto vira horas, minutos e segundos
+  let d = entreDias(base, agora), ref = new Date(base);
+  ref.setDate(ref.getDate() + d);
+  if (ref > agora) { d--; ref = new Date(base); ref.setDate(ref.getDate() + d); }
+  const s = Math.max(0, Math.floor((agora - ref) / 1000));
+  const a = Math.floor(m / 12), me = m % 12, dois = n => String(n).padStart(2, '0');
+  escreve('anos', a); escreve('t-anos', pl(a,'ano','anos'));
+  escreve('meses', me); escreve('t-meses', pl(me,'mês','meses'));
+  escreve('dias', d); escreve('t-dias', pl(d,'dia','dias'));
+  escreve('horas', dois(Math.floor(s / 3600)));
+  escreve('min', dois(Math.floor(s / 60) % 60));
+  escreve('seg', dois(s % 60));
+  const chave = agora.toDateString() + m;
+  if (chave !== diaFeito) { diaFeito = chave; pintaDia(agora, m); }
+  setTimeout(passo, 1000 - Date.now() % 1000);
+};
+passo();
+}
+</script>
+</body>
+</html>
